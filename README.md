@@ -13,22 +13,16 @@ AI-powered HWP/HWPX document processing library for Hamonize
 - **Image Extraction**: Extract and save all images from documents
 - **Table Processing**: Extract tables with proper formatting
 - **Markdown Conversion**: Convert documents to well-structured Markdown
-- **PDF Export**: Generate PDF files with embedded images
+- **PDF Export**: Generate PDF files with embedded images (included by default)
 - **CLI Tool**: Easy-to-use command-line interface
 
 ## Installation
-
-### Basic Installation
 
 ```bash
 pip install airun-hwp
 ```
 
-### With PDF Export Support
-
-```bash
-pip install airun-hwp[pdf]
-```
+Note: PDF export functionality is included by default.
 
 ### Development Installation
 
@@ -172,14 +166,11 @@ output/
 
 ## Dependencies
 
-### Core Dependencies
 - `pypandoc-hwpx>=0.1.0`: HWPX file format support
 - `PyYAML>=6.0`: YAML configuration parsing
 - `Pillow>=10.0.0`: Image processing
-
-### Optional Dependencies (PDF Export)
-- `weasyprint>=60.0`: HTML to PDF conversion
-- `markdown>=3.5.0`: Markdown processing
+- `weasyprint>=60.0`: HTML to PDF conversion (included)
+- `markdown>=3.5.0`: Markdown processing (included)
 
 ## Development
 

@@ -25,7 +25,7 @@ jobs:
         pip install pytest pytest-cov
     - name: Run tests
       run: |
-        pytest test/ -v --cov=airun_hwp --cov-report=term-missing
+        pytest test/ -v --cov=airun_hwp --cov-report=term-missing --cov-fail-under=60 -m "not integration and not real_documents"
     - name: Check CLI installation
       run: |
         airun-hwp --help
