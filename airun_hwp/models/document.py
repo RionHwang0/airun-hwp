@@ -29,10 +29,43 @@ class HWPXDocument:
         """모든 텍스트 추출"""
         texts = []
         for section in self.sections:
+            # 먼저 tokens에서 텍스트 추출 (HWPXReaderOrdered 방식)
+            if hasattr(section, 'tokens') and section.tokens:
+                for token in section.tokens:
+                    if token.type == 'text_run':
+                        if token.content and token.content.text:
+                            texts.append(token.content.text)
+                    elif token.type == 'paragraph_break':
+                        if token.content and token.content.get_text():
+                            text = token.content.get_text()
+                            if text.strip():
+                                texts.append(text)
+                    elif token.type == 'table':
+                        if token.content:
+                            table = token.content
+                            data = table.get_data()
+                            if data:
+                                for row in data:
+                                    row_text = ' '.join(cell for cell in row if cell)
+                                    if row_text.strip():
+                                        texts.append(row_text)
+
+            # paragraphs에서도 텍스트 추출 (기존 방식)
             for para in section.paragraphs:
-                if para.get_text().strip():
-                    texts.append(para.get_text())
-        return '\n\n'.join(texts)
+                text = para.get_text()
+                if text.strip():
+                    texts.append(text)
+
+        # 중복 제거 및 공백 정리
+        unique_texts = []
+        seen = set()
+        for text in texts:
+            cleaned = text.strip()
+            if cleaned and cleaned not in seen:
+                seen.add(cleaned)
+                unique_texts.append(cleaned)
+
+        return '\n\n'.join(unique_texts)
 
     def get_metadata_as_yaml(self) -> str:
         """YAML 형식으로 메타데이터 반환"""

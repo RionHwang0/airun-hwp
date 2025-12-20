@@ -239,14 +239,21 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Changelog
 
-### Version 0.1.0
-- Initial release
+### Version 0.2.5
+- Fixed `get_all_text()` method to properly extract text from token stream
+- Improved text extraction to handle both tokens and paragraphs
+- Added deduplication to prevent duplicate text extraction
+
+### Version 0.2.0
 - HWPX parsing support
 - Markdown conversion
 - PDF export functionality
 - CLI tool
 - Image extraction
 - Table processing
+
+### Version 0.1.0
+- Initial release
 
 ---
 
