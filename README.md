@@ -9,9 +9,10 @@ AI-powered HWP/HWPX document processing library for Hamonize
 ## Features
 
 - **HWPX Parsing**: Parse HWPX files with full document structure preservation
-- **Ordered Content Extraction**: Maintain original document flow with mixed content types
+- **HWP Text Extraction**: Extract plain text from HWP files (structure not preserved)
+- **Ordered Content Extraction**: Maintain original document flow with mixed content types (HWPX only)
 - **Image Extraction**: Extract and save all images from documents
-- **Table Processing**: Extract tables with proper formatting
+- **Table Processing**: Extract tables with proper formatting (HWPX only)
 - **Markdown Conversion**: Convert documents to well-structured Markdown
 - **PDF Export**: Generate PDF files with embedded images (included by default)
 - **CLI Tool**: Easy-to-use command-line interface
@@ -51,8 +52,9 @@ airun-hwp process document.hwpx
 
 ```python
 from airun_hwp.reader.hwpx_reader_ordered import HWPXReaderOrdered
+from airun_hwp.reader.hwpx_to_markdown import extract_text_from_file
 
-# Parse HWPX file
+# Parse HWPX file (full structure preserved)
 reader = HWPXReaderOrdered()
 document = reader.parse("document.hwpx")
 
@@ -64,7 +66,7 @@ print(f"Total text length: {len(text)} characters")
 images = document.extract_images("./output/images")
 print(f"Extracted {len(images)} images")
 
-# Convert to Markdown
+# Convert to Markdown with tables
 markdown_content = document.to_markdown_ordered(
     include_metadata=True,
     images_dir="./output/images"
@@ -73,6 +75,10 @@ markdown_content = document.to_markdown_ordered(
 # Save Markdown
 with open("document.md", "w", encoding="utf-8") as f:
     f.write(markdown_content)
+
+# For HWP files (plain text only)
+hwp_text = extract_text_from_file("document.hwp")
+print(f"HWP text (tables not preserved): {len(hwp_text)} characters")
 ```
 
 ## Advanced Usage
@@ -148,6 +154,29 @@ airun-hwp process <input_file> [options]
 Options:
   --output, -o PATH           Output directory (default: ./output)
 ```
+
+## HWP vs HWPX: Important Differences
+
+This library handles HWP and HWPX files differently due to their fundamental format differences:
+
+### HWPX Files (Recommended)
+- **Format**: XML-based, open standard
+- **Structure**: Preserves full document structure
+- **Tables**: ✅ Extracted with proper formatting
+- **Images**: ✅ Extracted with positioning
+- **Layout**: Maintains original document flow
+
+### HWP Files (Limited Support)
+- **Format**: Binary, proprietary format
+- **Structure**: Only plain text extraction available
+- **Tables**: ❌ Not preserved (extracted as plain text only)
+- **Images**: ❌ Not extracted
+- **Layout**: Original structure lost
+
+### Recommendation
+For best results, use HWPX files. If you have HWP files:
+1. Convert HWP to HWPX in Hanword (한글) before processing
+2. Or use for plain text extraction only
 
 ## Output Structure
 
@@ -243,6 +272,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - Fixed `get_all_text()` method to properly extract text from token stream
 - Improved text extraction to handle both tokens and paragraphs
 - Added deduplication to prevent duplicate text extraction
+- Updated documentation to clarify HWP vs HWPX limitations
 
 ### Version 0.2.0
 - HWPX parsing support
