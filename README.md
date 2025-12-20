@@ -233,7 +233,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Support
 
-- 📧 Email: team@hamonize.com
+- 📧 Email: chaeya@gmail.com (Kevin Kim)
 - 🐛 Issues: [GitHub Issues](https://github.com/hamonize/airun-hwp/issues)
 - 📖 Documentation: [GitHub Wiki](https://github.com/hamonize/airun-hwp/wiki)
 

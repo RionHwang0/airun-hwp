@@ -7,7 +7,7 @@ name = "airun-hwp"
 version = "0.2.6"
 description = "AI-powered HWP/HWPX document processing library for Hamonize"
 authors = [
-    {name = "Hamonize Team", email = "team@hamonize.com"}
+    {name = "Kevin Kim", email = "chaeya@gmail.com"}
 ]
 readme = "README.md"
 license = {text = "MIT"}
