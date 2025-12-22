@@ -158,7 +158,7 @@ airun-hwp --format <TAB>
 # all  markdown  md  pdf
 ```
 
-### Python API
+## 📘 Python API
 
 ```python
 from airun_hwp.reader.hwpx_reader_ordered import HWPXReaderOrdered
@@ -240,42 +240,6 @@ The library processes HWPX documents using a token-stream approach that preserve
 - **Paragraph Breaks**: Logical document divisions
 - **Page Breaks**: Document pagination
 
-## CLI Usage
-
-### Basic Usage
-
-The airun-hwp command accepts an HWPX file as a required argument:
-
-```bash
-airun-hwp <input_file> [options]
-
-Arguments:
-  input_file                  Path to the HWPX file to process
-
-Options:
-  --format, -f {markdown,md,pdf,all}
-                              Output format (default: all)
-  --output, -o PATH          Output directory (default: ./output)
-  --help                     Show help message
-  --version                  Show version
-```
-
-### Examples
-
-```bash
-# Process to both formats (default behavior)
-airun-hwp document.hwpx
-
-# Create only Markdown
-airun-hwp document.hwpx --format markdown
-
-# Create only PDF
-airun-hwp document.hwpx -f pdf
-
-# Custom output location
-airun-hwp document.hwpx --output ./my_results
-```
-
 ## HWP vs HWPX: Important Differences
 
 This library handles HWP and HWPX files differently due to their fundamental format differences:
@@ -322,53 +286,6 @@ output/
 - `weasyprint>=60.0`: HTML to PDF conversion (included)
 - `markdown>=3.5.0`: Markdown processing (included)
 - `click>=8.0.0`: Command-line interface with auto-completion support
-
-## Development
-
-### Running Tests
-
-```bash
-pytest
-```
-
-### Code Coverage
-
-```bash
-pytest --cov=airun_hwp
-```
-
-### Code Formatting
-
-```bash
-black airun_hwp/
-ruff check airun_hwp/
-```
-
-### Type Checking
-
-```bash
-mypy airun_hwp/
-```
-
-## Building for Distribution
-
-```bash
-# Build source and wheel distributions
-python -m build
-
-# Build with twine
-twine build dist/
-```
-
-## Publishing to PyPI
-
-```bash
-# Upload to Test PyPI
-twine upload --repository testpypi dist/*
-
-# Upload to PyPI
-twine upload dist/*
-```
 
 ## 📄 License
 
