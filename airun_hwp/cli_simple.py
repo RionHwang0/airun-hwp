@@ -16,7 +16,7 @@ from airun_hwp.reader.hwpx_reader_ordered import HWPXReaderOrdered
 
 
 @click.command(context_settings=dict(auto_envvar_prefix='AIRUN_HWP'))
-@click.version_option(version='0.2.8', prog_name='airun-hwp')
+@click.version_option(version='0.3.0', prog_name='airun-hwp')
 @click.argument('input', type=click.Path(exists=True), required=True)
 @click.option('--format', '-f',
               type=click.Choice(['markdown', 'md', 'pdf', 'all'], case_sensitive=False),
@@ -55,7 +55,7 @@ def cli(input, format, output):
 
 
 @click.group(context_settings=dict(auto_envvar_prefix='AIRUN_HWP'))
-@click.version_option(version='0.2.8', prog_name='airun-hwp')
+@click.version_option(version='0.3.0', prog_name='airun-hwp')
 def completion():
     """Manage shell completion"""
     pass
@@ -332,7 +332,7 @@ def process_hwpx_to_pdf(hwpx_path, output_dir=None):
 
 # Create a main CLI group for backward compatibility
 @click.group(context_settings=dict(auto_envvar_prefix='AIRUN_HWP'))
-@click.version_option(version='0.2.8', prog_name='airun-hwp')
+@click.version_option(version='0.3.0', prog_name='airun-hwp')
 @click.pass_context
 def cli_group(ctx):
     """AI-powered HWP/HWPX document processor for Hamonize

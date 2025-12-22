@@ -307,6 +307,13 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## Changelog
 
+### Version 0.3.0
+- Simplified CLI interface: use `airun-hwp document.hwpx` directly
+- Removed subcommands (`convert`, `process`) for cleaner UX
+- Default behavior creates both Markdown and PDF
+- Added shell auto-completion support (bash, zsh, fish)
+- Cleaner, more user-focused README
+
 ### Version 0.2.9
 - Simplified CLI interface: removed subcommands for direct usage
 - Now use `airun-hwp document.hwpx` instead of `airun-hwp convert document.hwpx`
