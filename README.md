@@ -5,27 +5,54 @@ AI-powered HWP/HWPX document processing library for Hamonize
 [![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://python.org)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![PyPI Version](https://img.shields.io/pypi/v/airun-hwp.svg)](https://pypi.org/project/airun-hwp/)
+[![Downloads](https://img.shields.io/pypi/dm/airun-hwp.svg)](https://pypi.org/project/airun-hwp/)
 
-## Features
+Convert HWP/HWPX documents with ease! 📄
 
-- **HWPX Parsing**: Parse HWPX files with full document structure preservation
-- **HWP Text Extraction**: Extract plain text from HWP files (structure not preserved)
-- **Ordered Content Extraction**: Maintain original document flow with mixed content types (HWPX only)
-- **Image Extraction**: Extract and save all images from documents
-- **Table Processing**: Extract tables with proper formatting (HWPX only)
-- **Markdown Conversion**: Convert documents to well-structured Markdown
-- **PDF Export**: Generate PDF files with embedded images (included by default)
-- **CLI Tool**: Easy-to-use command-line interface
+airun-hwp is a powerful tool that converts Hancom Office HWP/HWPX files to Markdown and PDF formats.
 
-## Installation
+## ⚡ Quick Start
+
+```bash
+# Install
+pip install airun-hwp
+
+# Convert (creates both Markdown and PDF)
+airun-hwp document.hwpx
+
+# Convert to PDF only
+airun-hwp document.hwpx --format pdf
+```
+
+## ✨ Features
+
+- **HWP Document Conversion**: Convert HWPX files to Markdown, PDF
+- **Image Extraction**: Automatically extract images from documents
+- **Table Processing**: Preserve table structure during conversion
+- **Simple CLI**: Easy-to-use command-line interface
+- **Auto-completion**: Tab completion support in bash/zsh
+
+## 📦 Installation
 
 ```bash
 pip install airun-hwp
 ```
 
-Note: PDF export functionality is included by default.
+PDF export functionality is included by default.
 
-### Development Installation
+### Installation from Source
+
+For the latest features before PyPI release:
+
+```bash
+git clone https://github.com/chaeya/airun-hwp.git
+cd airun-hwp
+pip install .
+```
+
+### For Developers
+
+For contributors:
 
 ```bash
 git clone https://github.com/chaeya/airun-hwp.git
@@ -33,14 +60,12 @@ cd airun-hwp
 pip install -e ".[dev]"
 ```
 
-## Quick Start
+## 🚀 Usage
 
 ### Command Line Interface
 
-The CLI provides a simple and intuitive interface for processing HWPX documents:
-
 ```bash
-# Convert to both Markdown and PDF (default)
+# Basic usage (creates both Markdown and PDF)
 airun-hwp document.hwpx
 
 # Convert to specific format
@@ -55,17 +80,7 @@ airun-hwp document.hwpx -o ./output_folder
 airun-hwp --help
 ```
 
-#### Legacy Commands (Deprecated)
-
-The old subcommand structure is still supported but deprecated:
-
-```bash
-# These still work but show deprecation warnings
-airun-hwp convert document.hwpx --format pdf
-airun-hwp process document.hwpx
-```
-
-## Shell Auto-completion
+## 🔧 Shell Auto-completion
 
 The CLI supports tab completion for bash, zsh, and fish shells. This makes it easier to use the command-line interface without remembering all options.
 
@@ -75,10 +90,10 @@ Run the completion installer after installing the package:
 
 ```bash
 # Install completion automatically (detects your shell)
-airun-hwp-completion
+airun-hwp completion install
 
 # Or manually run:
-python -c "from airun_hwp.cli_click import completion_install; completion_install()"
+python -c "from airun_hwp.cli_simple import install; install()"
 ```
 
 The installer will:
@@ -130,17 +145,17 @@ airun-hwp --completion=bash > ~/.config/fish/completions/airun-hwp.fish
 Once enabled, you can use tab completion:
 
 ```bash
-# Tab completion for commands
+# File completion
+airun-hwp doc<TAB>
+# document.hwpx  report.hwpx  ...
+
+# Option completion
 airun-hwp <TAB>
-# convert  process
+# --format  --help  --output
 
-# Tab completion for options
-airun-hwp convert <TAB>
-# document.hwpx  --format  --help  --output
-
-# Tab completion for option values
-airun-hwp convert --format <TAB>
-# markdown  md  pdf
+# Option value completion
+airun-hwp --format <TAB>
+# all  markdown  md  pdf
 ```
 
 ### Python API
@@ -355,23 +370,23 @@ twine upload --repository testpypi dist/*
 twine upload dist/*
 ```
 
-## License
+## 📄 License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
-## Contributing
+## 🤝 Contributing
 
 1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
 3. Commit your changes (`git commit -m 'Add some amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
 5. Open a Pull Request
 
-## Support
+## 🆘 Support
 
 - 📧 Email: chaeya@gmail.com (Kevin Kim)
-- 🐛 Issues: [GitHub Issues](https://github.com/hamonize/airun-hwp/issues)
-- 📖 Documentation: [GitHub Wiki](https://github.com/hamonize/airun-hwp/wiki)
+- 🐛 Report bugs: [GitHub Issues](https://github.com/chaeya/airun-hwp/issues)
+- 📖 Documentation: [GitHub Wiki](https://github.com/chaeya/airun-hwp/wiki)
 
 ## Changelog
 
