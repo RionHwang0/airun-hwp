@@ -170,8 +170,8 @@ This library handles HWP and HWPX files differently due to their fundamental for
 - **Format**: Binary, proprietary format
 - **Structure**: Only plain text extraction available
 - **Tables**: ❌ Not preserved (extracted as plain text only)
-- **Images**: ❌ Not extracted
-- **Layout**: Original structure lost
+- **Images**: ❌ Cannot preserve original position/sequence
+- **Layout**: Original structure and order lost
 
 ### Recommendation
 For best results, use HWPX files. If you have HWP files:

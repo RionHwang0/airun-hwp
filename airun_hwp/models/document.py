@@ -251,8 +251,9 @@ class HWPXDocument:
 
                             # 이미지 경로 처리 (상대 경로 사용)
                             if images_dir and not img_path.startswith(('http://', 'https://', '/')):
-                                # 이미지 파일명만 사용 (상대 경로)
-                                markdown_parts.append(f"![{alt_text}]({img_path})")
+                                # images_dir이 있고 상대 경로인 경우
+                                full_img_path = f"{images_dir}/{img_path}"
+                                markdown_parts.append(f"![{alt_text}]({full_img_path})")
                             else:
                                 markdown_parts.append(f"![{alt_text}]({img_path})")
 
@@ -279,7 +280,12 @@ class HWPXDocument:
                     alt_text = img.caption or img.name or "Image"
                     path = img.path or img.name
                     if path:
-                        markdown_parts.append(f"![{alt_text}]({path})")
+                        # images_dir이 있고 상대 경로인 경우
+                        if images_dir and not path.startswith(('http://', 'https://', '/')):
+                            full_path = f"{images_dir}/{path}"
+                            markdown_parts.append(f"![{alt_text}]({full_path})")
+                        else:
+                            markdown_parts.append(f"![{alt_text}]({path})")
                         markdown_parts.append("")
 
         return '\n'.join(markdown_parts)
