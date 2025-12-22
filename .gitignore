@@ -128,3 +128,4 @@ build/
 *.egg-info/
 
 test_output/
+.serena/
