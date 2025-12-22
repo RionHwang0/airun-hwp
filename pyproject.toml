@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "airun-hwp"
-version = "0.2.7"
+version = "0.2.8"
 description = "AI-powered HWP/HWPX document processing library for Hamonize"
 authors = [
     {name = "Kevin Kim", email = "chaeya@gmail.com"}
@@ -29,6 +29,7 @@ dependencies = [
     "Pillow>=10.0.0",
     "weasyprint>=60.0",
     "markdown>=3.5.0",
+    "click>=8.0.0",
 ]
 
 [project.optional-dependencies]
@@ -42,6 +43,10 @@ dev = [
     "mypy>=1.0",
     "types-PyYAML>=6.0",
 ]
+
+# Shell completion post-install script
+[project.gui-scripts]
+airun-hwp-completion = "airun_hwp.cli_click:completion_install"
 
 [tool.pytest.ini_options]
 minversion = "7.0"
@@ -69,7 +74,7 @@ markers = [
 ]
 
 [project.scripts]
-airun-hwp = "airun_hwp.cli:main"
+airun-hwp = "airun_hwp.cli_click:cli"
 
 [project.urls]
 Homepage = "https://github.com/chaeya/airun-hwp"

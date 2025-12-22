@@ -48,6 +48,84 @@ airun-hwp convert document.hwpx --format pdf --output ./results
 airun-hwp process document.hwpx
 ```
 
+## Shell Auto-completion
+
+The CLI supports tab completion for bash, zsh, and fish shells. This makes it easier to use the command-line interface without remembering all options.
+
+### Automatic Installation (Recommended)
+
+Run the completion installer after installing the package:
+
+```bash
+# Install completion automatically (detects your shell)
+airun-hwp-completion
+
+# Or manually run:
+python -c "from airun_hwp.cli_click import completion_install; completion_install()"
+```
+
+The installer will:
+- Detect your current shell (bash or zsh)
+- Add completion script to your shell configuration file
+- Show you how to activate it
+
+### Manual Setup
+
+#### Bash
+
+Add this line to your `~/.bashrc`:
+
+```bash
+eval "$(_AIRUN_HWP_COMPLETE=bash_source airun-hwp)"
+```
+
+Then reload your shell:
+
+```bash
+source ~/.bashrc
+```
+
+#### Zsh
+
+Add this line to your `~/.zshrc`:
+
+```bash
+eval "$(_AIRUN_HWP_COMPLETE=zsh_source airun-hwp)"
+```
+
+Then reload your shell:
+
+```bash
+source ~/.zshrc
+```
+
+#### Fish
+
+Create a completion file:
+
+```bash
+mkdir -p ~/.config/fish/completions
+airun-hwp --completion=bash > ~/.config/fish/completions/airun-hwp.fish
+```
+
+### Using Completion
+
+Once enabled, you can use tab completion:
+
+```bash
+# Tab completion for commands
+airun-hwp <TAB>
+# convert  process
+
+# Tab completion for options
+airun-hwp convert <TAB>
+# document.hwpx  --format  --help  --output
+
+# Tab completion for option values
+airun-hwp convert --format <TAB>
+# markdown  md  pdf
+```
+
 ### Python API
 
 ```python
@@ -200,6 +278,7 @@ output/
 - `Pillow>=10.0.0`: Image processing
 - `weasyprint>=60.0`: HTML to PDF conversion (included)
 - `markdown>=3.5.0`: Markdown processing (included)
+- `click>=8.0.0`: Command-line interface with auto-completion support
 
 ## Development
 
@@ -267,6 +346,18 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - 📖 Documentation: [GitHub Wiki](https://github.com/hamonize/airun-hwp/wiki)
 
 ## Changelog
+
+### Version 0.2.8
+- Added shell auto-completion support for bash, zsh, and fish
+- Migrated CLI from argparse to Click for better user experience
+- Added automatic completion installer (`airun-hwp-completion`)
+- Enhanced CLI with tab completion for commands and options
+- Improved error messages with Click's formatting
+
+### Version 0.2.7
+- Fixed PyPI publishing workflow with Trusted Publishing
+- Fixed license format for Python 3.8 compatibility
+- Updated build configuration
 
 ### Version 0.2.5
 - Fixed `get_all_text()` method to properly extract text from token stream
