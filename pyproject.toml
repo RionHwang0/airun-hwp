@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "airun-hwp"
-version = "0.2.8"
+version = "0.2.9"
 description = "AI-powered HWP/HWPX document processing library for Hamonize"
 authors = [
     {name = "Kevin Kim", email = "chaeya@gmail.com"}
@@ -74,7 +74,7 @@ markers = [
 ]
 
 [project.scripts]
-airun-hwp = "airun_hwp.cli_click:cli"
+airun-hwp = "airun_hwp.cli_simple:cli"
 
 [project.urls]
 Homepage = "https://github.com/chaeya/airun-hwp"

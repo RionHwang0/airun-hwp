@@ -37,14 +37,31 @@ pip install -e ".[dev]"
 
 ### Command Line Interface
 
+The CLI provides a simple and intuitive interface for processing HWPX documents:
+
 ```bash
-# Convert to Markdown
-airun-hwp convert document.hwpx --format markdown
+# Convert to both Markdown and PDF (default)
+airun-hwp document.hwpx
 
-# Convert to PDF
-airun-hwp convert document.hwpx --format pdf --output ./results
+# Convert to specific format
+airun-hwp document.hwpx --format pdf
+airun-hwp document.hwpx -f markdown
 
-# Process to both formats
+# Specify output directory
+airun-hwp document.hwpx --format pdf --output ./results
+airun-hwp document.hwpx -o ./output_folder
+
+# Get help
+airun-hwp --help
+```
+
+#### Legacy Commands (Deprecated)
+
+The old subcommand structure is still supported but deprecated:
+
+```bash
+# These still work but show deprecation warnings
+airun-hwp convert document.hwpx --format pdf
 airun-hwp process document.hwpx
 ```
 
@@ -208,29 +225,40 @@ The library processes HWPX documents using a token-stream approach that preserve
 - **Paragraph Breaks**: Logical document divisions
 - **Page Breaks**: Document pagination
 
-## CLI Commands
+## CLI Usage
 
-### Convert Command
+### Basic Usage
 
-Convert HWPX files to different formats:
+The airun-hwp command accepts an HWPX file as a required argument:
 
 ```bash
-airun-hwp convert <input_file> [options]
+airun-hwp <input_file> [options]
+
+Arguments:
+  input_file                  Path to the HWPX file to process
 
 Options:
-  --format {markdown,md,pdf}  Output format (default: markdown)
-  --output, -o PATH           Output directory (default: ./output)
+  --format, -f {markdown,md,pdf,all}
+                              Output format (default: all)
+  --output, -o PATH          Output directory (default: ./output)
+  --help                     Show help message
+  --version                  Show version
 ```
 
-### Process Command
-
-Process document to multiple formats:
+### Examples
 
 ```bash
-airun-hwp process <input_file> [options]
+# Process to both formats (default behavior)
+airun-hwp document.hwpx
 
-Options:
-  --output, -o PATH           Output directory (default: ./output)
+# Create only Markdown
+airun-hwp document.hwpx --format markdown
+
+# Create only PDF
+airun-hwp document.hwpx -f pdf
+
+# Custom output location
+airun-hwp document.hwpx --output ./my_results
 ```
 
 ## HWP vs HWPX: Important Differences
@@ -346,6 +374,14 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 - 📖 Documentation: [GitHub Wiki](https://github.com/hamonize/airun-hwp/wiki)
 
 ## Changelog
+
+### Version 0.2.9
+- Simplified CLI interface: removed subcommands for direct usage
+- Now use `airun-hwp document.hwpx` instead of `airun-hwp convert document.hwpx`
+- Default behavior creates both Markdown and PDF outputs
+- Added `--format all` option (default) for creating both formats
+- Maintained backward compatibility with deprecated subcommands
+- Cleaner and more intuitive command-line experience
 
 ### Version 0.2.8
 - Added shell auto-completion support for bash, zsh, and fish
