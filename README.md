@@ -76,9 +76,54 @@ airun-hwp document.hwpx -f markdown
 airun-hwp document.hwpx --format pdf --output ./results
 airun-hwp document.hwpx -o ./output_folder
 
+# Auto-detect best PDF engine (recommended)
+airun-hwp document.hwpx --format pdf --pdf-engine auto
+
+# Use LibreOffice for PDF conversion (preserves original formatting)
+airun-hwp document.hwpx --format pdf --pdf-engine libreoffice
+
+# Use WeasyPrint (fast, but limited formatting)
+airun-hwp document.hwpx --format pdf --pdf-engine weasyprint
+
+# Adjust LibreOffice conversion timeout (default: 30 seconds)
+airun-hwp large_document.hwpx --format pdf --pdf-engine libreoffice --timeout 60
+
 # Get help
 airun-hwp --help
 ```
+
+### PDF Conversion Engines
+
+`airun-hwp` supports three PDF conversion engine modes:
+
+| Mode | Description | Formatting Preservation | Speed | LibreOffice Required |
+|------|-------------|------------------------|-------|---------------------|
+| **auto** (default) | Auto-detects best engine | Auto-selects | Auto | Auto |
+| **libreoffice** | Direct HWPX → PDF | Excellent (⭐⭐⭐⭐) | Moderate | ✅ Yes |
+| **weasyprint** | Markdown → HTML → PDF | Basic (⭐⭐) | Fast | ❌ No |
+
+#### Auto Mode (Recommended)
+- ✅ Automatically detects LibreOffice availability
+- ✅ Falls back to WeasyPrint if LibreOffice not found
+- ✅ Best of both worlds
+- **Best for**: All scenarios, lets the tool decide
+
+#### WeasyPrint Mode
+- ✅ Fast conversion
+- ✅ No external dependencies
+- ✅ Pure Python solution
+- ⚠️ Limited formatting preservation
+- **Best for**: Simple documents, quick conversions, environments without LibreOffice
+
+#### LibreOffice Mode
+- ✅ **Preserves original formatting**
+- ✅ Better font support
+- ✅ Accurate page layout
+- ✅ Superior table rendering
+- Requires: LibreOffice with HWP support (usually pre-installed on Linux)
+- **Best for**: Complex documents, official files, formatting-critical tasks
+
+**Note**: Use `--pdf-engine auto` to let the tool automatically choose the best available engine.
 
 ## 🔧 Shell Auto-completion
 

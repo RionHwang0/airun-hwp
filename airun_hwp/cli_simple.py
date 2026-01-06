@@ -25,7 +25,15 @@ from airun_hwp.reader.hwpx_reader_ordered import HWPXReaderOrdered
 @click.option('--output', '-o',
               type=click.Path(),
               help='Output directory (default: ./output)')
-def cli(input, format, output):
+@click.option('--pdf-engine',
+              type=click.Choice(['weasyprint', 'libreoffice', 'auto'], case_sensitive=False),
+              default='auto',
+              help='PDF conversion engine (auto: auto-detect best engine, libreoffice: preserves original formatting, weasyprint: fast)')
+@click.option('--timeout',
+              type=int,
+              default=30,
+              help='LibreOffice conversion timeout in seconds (default: 30)')
+def cli(input, format, output, pdf_engine, timeout):
     """AI-powered HWP/HWPX document processor for Hamonize
 
     INPUT: Path to the HWPX file to process
@@ -39,7 +47,7 @@ def cli(input, format, output):
     if format.lower() == 'all':
         click.echo("Creating both Markdown and PDF...")
         md_success = process_hwpx_to_markdown(input, output)
-        pdf_success = process_hwpx_to_pdf(input, output)
+        pdf_success = process_hwpx_to_pdf(input, output, pdf_engine, timeout)
 
         if md_success and pdf_success:
             click.echo("\n✅ All conversions completed successfully!")
@@ -50,7 +58,7 @@ def cli(input, format, output):
         success = process_hwpx_to_markdown(input, output)
         sys.exit(0 if success else 1)
     elif format.lower() == 'pdf':
-        success = process_hwpx_to_pdf(input, output)
+        success = process_hwpx_to_pdf(input, output, pdf_engine, timeout)
         sys.exit(0 if success else 1)
 
 
@@ -182,24 +190,16 @@ def process_hwpx_to_markdown(hwpx_path, output_dir=None):
         return False
 
 
-def process_hwpx_to_pdf(hwpx_path, output_dir=None):
+def process_hwpx_to_pdf(hwpx_path, output_dir=None, pdf_engine='auto', timeout=30):
     """
     Convert HWPX file to PDF format
 
     Args:
         hwpx_path: Path to HWPX file
         output_dir: Output directory for results
+        pdf_engine: PDF conversion engine ('auto', 'weasyprint', or 'libreoffice')
+        timeout: LibreOffice conversion timeout in seconds
     """
-    try:
-        import markdown
-        import weasyprint
-        import re
-        import base64
-    except ImportError as e:
-        click.echo(f"❌ Missing dependencies for PDF conversion: {e}", err=True)
-        click.echo("   Please install with: pip install airun-hwp[pdf]")
-        return False
-
     hwpx_path = Path(hwpx_path)
 
     # Setup output directory
@@ -210,10 +210,43 @@ def process_hwpx_to_pdf(hwpx_path, output_dir=None):
 
     doc_output_dir = output_dir / hwpx_path.stem
     doc_output_dir.mkdir(parents=True, exist_ok=True)
-    images_dir = doc_output_dir / "images"
-    images_dir.mkdir(exist_ok=True)
 
     click.echo(f"🔄 Processing {hwpx_path.name} for PDF conversion...")
+
+    # Auto-detect best engine
+    if pdf_engine == 'auto':
+        from airun_hwp.writer.pdf_converter_libreoffice import is_libreoffice_installed
+        if is_libreoffice_installed():
+            click.echo("   ✨ Detected LibreOffice, trying it for best formatting")
+            # LibreOffice 시도
+            success = _convert_with_libreoffice(hwpx_path, doc_output_dir, timeout)
+            if success:
+                return True
+            else:
+                # LibreOffice 실패 시 WeasyPrint fallback
+                click.echo("   ⚠️  LibreOffice conversion failed, falling back to WeasyPrint")
+                pdf_engine = 'weasyprint'
+        else:
+            click.echo("   ℹ️  LibreOffice not found, using WeasyPrint")
+            pdf_engine = 'weasyprint'
+
+    # LibreOffice engine: direct conversion
+    if pdf_engine == 'libreoffice':
+        return _convert_with_libreoffice(hwpx_path, doc_output_dir, timeout)
+
+    # WeasyPrint engine: Markdown → HTML → PDF
+    try:
+        import markdown
+        import weasyprint
+        import re
+        import base64
+    except ImportError as e:
+        click.echo(f"❌ Missing dependencies for PDF conversion: {e}", err=True)
+        click.echo("   Please install with: pip install airun-hwp[pdf]")
+        return False
+
+    images_dir = doc_output_dir / "images"
+    images_dir.mkdir(exist_ok=True)
 
     try:
         # Parse HWPX
@@ -327,6 +360,49 @@ def process_hwpx_to_pdf(hwpx_path, output_dir=None):
 
     except Exception as e:
         click.echo(f"❌ Error during PDF conversion: {e}", err=True)
+        return False
+
+
+def _convert_with_libreoffice(hwpx_path, doc_output_dir, timeout):
+    """
+    Convert HWPX to PDF using LibreOffice (preserves original formatting)
+
+    Args:
+        hwpx_path: Path to HWPX file
+        doc_output_dir: Output directory for PDF
+        timeout: Conversion timeout in seconds
+
+    Returns:
+        True if successful, False otherwise
+    """
+    from airun_hwp.writer.pdf_converter_libreoffice import convert_hwpx_to_pdf
+
+    try:
+        click.echo(f"   Using LibreOffice engine (preserves original formatting)")
+
+        pdf_path = doc_output_dir / f"{hwpx_path.stem}.pdf"
+
+        # 변환 전 잠시 기존 PDF 삭제 (있는 경우)
+        if pdf_path.exists():
+            click.echo(f"   🗑️  Removing existing PDF: {pdf_path.name}")
+            pdf_path.unlink()
+
+        result = convert_hwpx_to_pdf(str(hwpx_path), str(pdf_path), timeout)
+
+        if result and Path(result).exists():
+            file_size = Path(result).stat().st_size / 1024
+            click.echo(f"   ✅ PDF created with LibreOffice: {result}")
+            click.echo(f"   📏 Size: {file_size:.1f} KB")
+            click.echo(f"   💡 Original formatting preserved")
+            return True
+        else:
+            click.echo("   ❌ LibreOffice conversion failed")
+            click.echo("   💡 Tip: Try --pdf-engine weasyprint or --pdf-engine auto")
+            return False
+
+    except Exception as e:
+        click.echo(f"❌ Error during LibreOffice conversion: {e}", err=True)
+        click.echo("   💡 Tip: Try --pdf-engine weasyprint or --pdf-engine auto")
         return False
 
 

@@ -10,20 +10,25 @@ from pathlib import Path
 from typing import Optional, Dict, Any
 import time
 
+from .pdf_converter_libreoffice import PDFConverterLibreOffice
+
 logger = logging.getLogger(__name__)
 
 
 class PDFConverter:
     """Markdown을 PDF로 변환하는 컨버터"""
 
-    def __init__(self, engine: str = "pandoc"):
+    def __init__(self, engine: str = "pandoc", timeout: int = 30):
         """초기화
 
         Args:
-            engine: 변환 엔진 ('pandoc' 또는 'weasyprint')
+            engine: 변환 엔진 ('pandoc', 'weasyprint', 'libreoffice')
+            timeout: LibreOffice 변환 타임아웃 (초)
         """
         self.engine = engine
+        self.timeout = timeout
         self.temp_dir = None
+        self.libreoffice_converter = PDFConverterLibreOffice(timeout=timeout)
 
     def convert_markdown_to_pdf(
         self,
@@ -290,6 +295,11 @@ class PDFConverter:
         Returns:
             성공 여부
         """
+        # LibreOffice 엔진인 경우 직접 변환
+        if self.engine == 'libreoffice':
+            return self._convert_hwpx_with_libreoffice(hwpx_path, output_path)
+
+        # 그 외 엔진은 Markdown 변환 후 PDF 생성
         try:
             # HWPXReader 임포트
             from ..reader.hwpx_reader import HWPXReader
@@ -312,6 +322,19 @@ class PDFConverter:
         except Exception as e:
             logger.error(f"Error converting HWPX to PDF: {str(e)}")
             return False
+
+    def _convert_hwpx_with_libreoffice(self, hwpx_path: str, pdf_path: str) -> bool:
+        """LibreOffice를 사용하여 HWPX를 PDF로 변환
+
+        Args:
+            hwpx_path: HWPX 파일 경로
+            pdf_path: 출력 PDF 파일 경로
+
+        Returns:
+            성공 시 True, 실패 시 False
+        """
+        logger.info(f"HWPX → PDF 직접 변환 (LibreOffice): {hwpx_path}")
+        return self.libreoffice_converter.convert(hwpx_path, pdf_path)
 
     def _cleanup(self):
         """임시 파일 정리"""

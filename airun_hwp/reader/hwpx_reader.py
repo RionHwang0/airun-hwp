@@ -62,7 +62,8 @@ class HWPXReader:
         if not os.path.exists(file_path):
             raise FileNotFoundError(f"HWPX file not found: {file_path}")
 
-        if not file_path.lower().endswith('.hwpx'):
+        # Path 객체를 문자열로 변환하여 확인
+        if not str(file_path).lower().endswith('.hwpx'):
             raise ValueError(f"File must have .hwpx extension: {file_path}")
 
         try:
