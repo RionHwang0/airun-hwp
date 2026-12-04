@@ -66,4 +66,6 @@ class TestInlineLineBreaks:
             f'<hp:subList>{cell_para}</hp:subList></hp:tc></hp:tr></hp:tbl>'
         )
         path = _write_hwpx(tmp_path / 'cell.hwpx', _para(table))
-        assert '044-000-0000' in _markdown(path)
+        markdown = _markdown(path)
+        # 줄바꿈은 공백이 되어 Markdown 표의 한 행 안에 남아야 한다
+        assert '| 담당자 홍길동 044-000-0000 |' in markdown

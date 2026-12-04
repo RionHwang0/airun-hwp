@@ -400,7 +400,8 @@ class HWPXReaderOrdered:
                     text_parts = []
                     for para in cell_elem.findall('.//hp:p', self.NAMESPACES):
                         for txt in para.findall('.//hp:t', self.NAMESPACES):
-                            text = _t_text(txt)
+                            # 셀 안 줄바꿈은 공백으로: Markdown 표의 한 행이 끊기지 않도록
+                            text = _t_text(txt).replace('\n', ' ')
                             if text:
                                 text_parts.append(text)
 
